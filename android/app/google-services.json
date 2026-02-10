@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1025347824112",
+    "project_id": "wander-crew-16cf0",
+    "storage_bucket": "wander-crew-16cf0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1025347824112:android:b63a02cb11065cc38d5535",
+        "android_client_info": {
+          "package_name": "com.example.wander_crew"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDHlW0QLUf4lmRDn_YPlcMFRTfAERQOrGc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

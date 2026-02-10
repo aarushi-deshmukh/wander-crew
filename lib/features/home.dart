@@ -5,7 +5,7 @@ import '../widgets/recommendation_card.dart';
 import '../widgets/tab_bar.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -13,22 +13,30 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _selectedIndex = 0;
+  final PageController _recommendationController = PageController(
+    viewportFraction: 0.78,
+  );
+
+  int _currentRecommendation = 0;
+
+  @override
+  void dispose() {
+    _recommendationController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      extendBody: true, // Allow content to extend under the nav bar
+      extendBody: true,
+      // Allow content to extend under the nav bar
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Row(
           children: [
-            Icon(
-              Icons.flight_takeoff,
-              color: AppColors.primary,
-              size: 28,
-            ),
+            Icon(Icons.flight_takeoff, color: AppColors.primary, size: 28),
             const SizedBox(width: 8),
             Text(
               'WanderCrew',
@@ -45,7 +53,7 @@ class _HomePageState extends State<HomePage> {
             margin: const EdgeInsets.only(right: 16),
             decoration: BoxDecoration(
               color: AppColors.surface,
-              borderRadius: BorderRadius.circular(8),
+              shape: BoxShape.circle,
             ),
             child: IconButton(
               icon: const Icon(Icons.notifications_outlined),
@@ -133,32 +141,41 @@ class _HomePageState extends State<HomePage> {
                 height: 280,
                 child: Stack(
                   children: [
-                    ListView(
-                      scrollDirection: Axis.horizontal,
-                      children: const [
-                        RecommendationCard(
-                          title: 'Sunset Beach Bars',
-                          subtitle: 'Matched to your past evening hangouts.',
-                          location: 'Bali',
-                          likes: '4 friends liked this',
-                          imageUrl: 'assets/beach_bars.jpg',
-                          tag: 'Wandercrewio',
-                        ),
-                        RecommendationCard(
-                          title: 'Night Markets',
-                          subtitle: 'Based on your frequent late-night stops',
-                          location: 'Taiwan',
-                          likes: '18 saved spots',
-                          imageUrl: 'assets/night_market.jpg',
-                        ),
-                        RecommendationCard(
-                          title: 'Historic Temples',
-                          subtitle: 'You loved cultural experiences',
-                          location: 'Kyoto',
-                          likes: '12 friends visited',
-                          imageUrl: 'assets/temples.jpg',
-                        ),
-                      ],
+                    // ✅ PageView with scrollbar removed
+                    ScrollConfiguration(
+                      behavior: const _NoGlowScrollBehavior(),
+                      child: PageView(
+                        controller: _recommendationController,
+                        onPageChanged: (index) {
+                          setState(() {
+                            _currentRecommendation = index;
+                          });
+                        },
+                        children: const [
+                          RecommendationCard(
+                            title: 'Sunset Beach Bars',
+                            subtitle: 'Matched to your past evening hangouts.',
+                            location: 'Bali',
+                            likes: '4 friends liked this',
+                            imageUrl: 'assets/beach_bars.jpg',
+                            tag: 'Wandercrew',
+                          ),
+                          RecommendationCard(
+                            title: 'Night Markets',
+                            subtitle: 'Based on your frequent late-night stops',
+                            location: 'Taiwan',
+                            likes: '18 saved spots',
+                            imageUrl: 'assets/night_market.jpg',
+                          ),
+                          RecommendationCard(
+                            title: 'Historic Temples',
+                            subtitle: 'You loved cultural experiences',
+                            location: 'Kyoto',
+                            likes: '12 friends visited',
+                            imageUrl: 'assets/temples.jpg',
+                          ),
+                        ],
+                      ),
                     ),
                     // Navigation Arrows
                     Positioned(
@@ -168,13 +185,20 @@ class _HomePageState extends State<HomePage> {
                       child: Center(
                         child: Container(
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.9),
+                            color: AppColors.surface.withValues(alpha: 0.9),
                             shape: BoxShape.circle,
                           ),
                           child: IconButton(
                             icon: const Icon(Icons.chevron_left),
-                            color: const Color(0xFF8B6F47),
-                            onPressed: () {},
+                            color: AppColors.accentDark,
+                            onPressed: () {
+                              if (_currentRecommendation > 0) {
+                                _recommendationController.previousPage(
+                                  duration: const Duration(milliseconds: 400),
+                                  curve: Curves.easeInOut,
+                                );
+                              }
+                            },
                           ),
                         ),
                       ),
@@ -186,13 +210,20 @@ class _HomePageState extends State<HomePage> {
                       child: Center(
                         child: Container(
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.9),
+                            color: AppColors.surface.withValues(alpha: 0.9),
                             shape: BoxShape.circle,
                           ),
                           child: IconButton(
                             icon: const Icon(Icons.chevron_right),
-                            color: const Color(0xFF8B6F47),
-                            onPressed: () {},
+                            color: AppColors.accentDark,
+                            onPressed: () {
+                              if (_currentRecommendation < 2) {
+                                _recommendationController.nextPage(
+                                  duration: const Duration(milliseconds: 400),
+                                  curve: Curves.easeInOut,
+                                );
+                              }
+                            },
                           ),
                         ),
                       ),
@@ -241,5 +272,26 @@ class _HomePageState extends State<HomePage> {
         },
       ),
     );
+  }
+}
+class _NoGlowScrollBehavior extends ScrollBehavior {
+  const _NoGlowScrollBehavior();
+
+  @override
+  Widget buildOverscrollIndicator(
+      BuildContext context,
+      Widget child,
+      ScrollableDetails details,
+      ) {
+    return child; // ✅ Removes the glow/indicator completely
+  }
+
+  @override
+  Widget buildScrollbar(
+      BuildContext context,
+      Widget child,
+      ScrollableDetails details,
+      ) {
+    return child; // ✅ Removes scrollbar completely
   }
 }

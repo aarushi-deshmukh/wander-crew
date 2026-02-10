@@ -10,14 +10,14 @@ class RecommendationCard extends StatelessWidget {
   final String? tag;
 
   const RecommendationCard({
-    Key? key,
+    super.key,
     required this.title,
     required this.subtitle,
     required this.location,
     required this.likes,
     required this.imageUrl,
     this.tag,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +65,7 @@ class RecommendationCard extends StatelessWidget {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.surface.withOpacity(0.9),
+                      color: AppColors.surface.withValues(alpha: 0.9),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
@@ -166,22 +166,12 @@ class RecommendationCard extends StatelessWidget {
   }
 
   List<Color> _getGradientColors() {
-    // Different gradient colors based on the title
     if (title.contains('Beach') || title.contains('Sunset')) {
-      return [
-        AppColors.gradientStart,
-        AppColors.gradientMid,
-      ];
+      return [AppColors.gradientStart, AppColors.gradientMid];
     } else if (title.contains('Night') || title.contains('Market')) {
-      return [
-        AppColors.gradientMid,
-        AppColors.gradientEnd,
-      ];
+      return [AppColors.gradientMid, AppColors.gradientEnd];
     } else {
-      return [
-        AppColors.gradientBrown,
-        AppColors.gradientDarkBrown,
-      ];
+      return [AppColors.gradientBrown, AppColors.gradientDarkBrown];
     }
   }
 }
