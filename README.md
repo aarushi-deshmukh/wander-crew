@@ -1,0 +1,3 @@
+# wander_crew
+
+WanderCrew is a cross-platform travel companion app designed for friend groups to plan, organize, and relive trips together in one private shared space. Users can create trip groups, invite friends, and share photos and videos in a trip-specific feed with reactions and comments. The app also includes an integrated expense tracker to split costs fairly, a ticket and booking vault to store flight/hotel documents, and shared notes and itinerary tools for collaborative planning. WanderCrew combines travel memories, trip management, and group coordination into a single seamless experience, making every journey easier to organize and unforgettable to revisit.
