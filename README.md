@@ -16,7 +16,7 @@ Every trip becomes something you can revisit
 
 ---
 
-# ✨ Core Features
+# Core Features
 
 ---
 
@@ -109,7 +109,7 @@ Trip-focused expense management.
 
 ---
 
-## 🧾 Tickets & Booking Vault
+## Tickets & Booking Vault
 
 Store all trip documents in one secure place.
 
@@ -128,7 +128,7 @@ Store all trip documents in one secure place.
 
 ---
 
-## 🗓️ Itinerary & Planning Board
+## Itinerary & Planning Board
 
 Collaborative trip planning.
 
@@ -142,7 +142,7 @@ Everyone can contribute.
 
 ---
 
-## 📝 Shared Notes & Travel Journal
+## Shared Notes & Travel Journal
 
 A collaborative notebook for the crew.
 
@@ -176,6 +176,3 @@ Stay updated without noise.
 * Itinerary changes
 * Reactions & comments
 * Daily recap summaries
-
----
- forever.
