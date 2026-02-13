@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'features/home.dart';
 import 'package:firebase_core/firebase_core.dart';
+
+import 'constants/routes.dart';
+import 'features/main_tabs.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,12 +18,20 @@ class WanderCrewApp extends StatelessWidget {
     return MaterialApp(
       title: 'WanderCrew',
       debugShowCheckedModeBanner: false,
+
       theme: ThemeData(
         primarySwatch: Colors.brown,
         scaffoldBackgroundColor: Colors.white,
         fontFamily: 'SF Pro',
       ),
-      home: const HomePage()
+
+      // ✅ App Routes
+      routes: {
+        AppRoutes.mainTabs: (context) => const MainTabs(),
+      },
+
+      // ✅ Start App Here
+      initialRoute: AppRoutes.mainTabs,
     );
   }
 }

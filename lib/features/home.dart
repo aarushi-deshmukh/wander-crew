@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import '../constants/colors.dart';
 import '../widgets/trip_card.dart';
 import '../widgets/recommendation_card.dart';
-import '../widgets/tab_bar.dart';
+import 'past_trips.dart';
+
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -12,7 +13,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int _selectedIndex = 0;
   final PageController _recommendationController = PageController(
     viewportFraction: 0.78,
   );
@@ -34,20 +34,21 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: Row(
+
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.flight_takeoff, color: AppColors.primary, size: 28),
-            const SizedBox(width: 8),
             Text(
-              'WanderCrew',
+              "WanderCrew",
               style: TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 20,
+                fontSize: 26,
                 fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
               ),
             ),
           ],
         ),
+
         actions: [
           Container(
             margin: const EdgeInsets.only(right: 16),
@@ -63,12 +64,91 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
+
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Upcoming Schedule Card
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(18),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 10,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    // Left Icon
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.02),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.calendar_month,
+                        color: AppColors.primary,
+                        size: 26,
+                      ),
+                    ),
+
+                    const SizedBox(width: 14),
+
+                    // Schedule Details
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Upcoming Schedule",
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: AppColors.textSecondary,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+
+                          const SizedBox(height: 6),
+
+                          Text(
+                            "Swiss Alps Adventure ✈️",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+
+                          const SizedBox(height: 4),
+
+                          Text(
+                            "Starts in 5 days • Nov 3 - Nov 8",
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // Arrow
+                    Icon(Icons.chevron_right, color: AppColors.textSecondary),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 32),
+
               // Your Trips Section
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -82,7 +162,14 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const TripHistoryPage(),
+                        ),
+                      );
+                    },
                     child: Text(
                       'View history',
                       style: TextStyle(
@@ -92,6 +179,7 @@ class _HomePageState extends State<HomePage> {
                       ),
                     ),
                   ),
+
                 ],
               ),
 
@@ -102,7 +190,7 @@ class _HomePageState extends State<HomePage> {
                 title: 'Bali Getaway 2024',
                 dateRange: 'Oct 12 - Oct 20',
                 duration: '8 days',
-                imageUrl: 'assets/bali_beach.jpg',
+                imageUrl: 'assets/bali.jpg',
                 tag: 'Recent Trip',
               ),
 
@@ -113,9 +201,9 @@ class _HomePageState extends State<HomePage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Recommended for your crew',
+                    'Recommended for you',
                     style: TextStyle(
-                      fontSize: 18,
+                      fontSize: 22,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
                     ),
@@ -158,7 +246,7 @@ class _HomePageState extends State<HomePage> {
                             location: 'Bali',
                             likes: '4 friends liked this',
                             imageUrl: 'assets/beach_bars.jpg',
-                            tag: 'Wandercrew',
+                            tag: 'WanderCrew',
                           ),
                           RecommendationCard(
                             title: 'Night Markets',
@@ -172,7 +260,7 @@ class _HomePageState extends State<HomePage> {
                             subtitle: 'You loved cultural experiences',
                             location: 'Kyoto',
                             likes: '12 friends visited',
-                            imageUrl: 'assets/temples.jpg',
+                            imageUrl: 'assets/bali.jpg',
                           ),
                         ],
                       ),
@@ -232,66 +320,33 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
 
-              const SizedBox(height: 16),
-
-              // Progress Indicator
-              Center(
-                child: Container(
-                  width: 200,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: AppColors.progressBackground,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 60,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: AppColors.progressForeground,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 80),
+              const SizedBox(height: 90),
             ],
           ),
         ),
       ),
-      bottomNavigationBar: CustomBottomNavBar(
-        selectedIndex: _selectedIndex,
-        onItemSelected: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
-      ),
     );
   }
 }
+
 class _NoGlowScrollBehavior extends ScrollBehavior {
   const _NoGlowScrollBehavior();
 
   @override
   Widget buildOverscrollIndicator(
-      BuildContext context,
-      Widget child,
-      ScrollableDetails details,
-      ) {
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) {
     return child; // ✅ Removes the glow/indicator completely
   }
 
   @override
   Widget buildScrollbar(
-      BuildContext context,
-      Widget child,
-      ScrollableDetails details,
-      ) {
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) {
     return child; // ✅ Removes scrollbar completely
   }
 }

@@ -41,17 +41,17 @@ class CustomBottomNavBar extends StatelessWidget {
                     index: 0,
                   ),
                   _buildNavItem(
-                    icon: Icons.map_outlined,
-                    activeIcon: Icons.map,
-                    label: 'Plan',
+                    icon: Icons.airplane_ticket,
+                    activeIcon: Icons.airplane_ticket,
+                    label: 'Explore',
                     index: 1,
                   ),
                   // Empty space for the floating button
                   const SizedBox(width: 60),
                   _buildNavItem(
-                    icon: Icons.wallet_outlined,
-                    activeIcon: Icons.wallet,
-                    label: 'Wallet',
+                    icon: Icons.people_alt_outlined,
+                    activeIcon: Icons.people_alt,
+                    label: 'Friends',
                     index: 3,
                   ),
                   _buildNavItem(
