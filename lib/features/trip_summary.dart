@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../constants/colors.dart';
 import '../widgets/memory_card.dart';
+import 'trip_vault.dart';
+
 
 class TripSummary extends StatelessWidget {
   const TripSummary({super.key});
@@ -186,25 +188,40 @@ class TripSummary extends StatelessWidget {
                 children: [
                   // ACTION BUTTONS (inline)
                   Row(
-                    children: const [
+                    children: [
                       _ActionTile(
                         icon: Icons.map_outlined,
                         title: "Itinerary",
+                        onTap: () {},
                       ),
                       _ActionTile(
                         icon: Icons.paid_outlined,
                         title: "Expenses",
+                        onTap: () {},
                       ),
+
+                      ///  VAULT NAVIGATION
                       _ActionTile(
                         icon: Icons.folder_outlined,
                         title: "Vault",
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const TripVaultPage(),
+                            ),
+                          );
+                        },
                       ),
+
                       _ActionTile(
                         icon: Icons.list_alt,
                         title: "Notes",
+                        onTap: () {},
                       ),
                     ],
                   ),
+
 
                   const SizedBox(height: 28),
 
@@ -268,42 +285,45 @@ class TripSummary extends StatelessWidget {
 class _ActionTile extends StatelessWidget {
   final IconData icon;
   final String title;
+  final VoidCallback? onTap;
 
   const _ActionTile({
     required this.icon,
     required this.title,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Column(
-        children: [
-          Container(
-            height: 58,
-            width: 58,
-            decoration: BoxDecoration(
-              color: AppColors.accentLight, // soft beige background
-              borderRadius: BorderRadius.circular(18),
+      child: GestureDetector(
+        onTap: onTap,
+        child: Column(
+          children: [
+            Container(
+              height: 58,
+              width: 58,
+              decoration: BoxDecoration(
+                color: AppColors.accentLight,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Icon(
+                icon,
+                color: AppColors.accentDark,
+                size: 26,
+              ),
             ),
-            child: Icon(
-              icon,
-              color: AppColors.accentDark,
-              size: 26,
+            const SizedBox(height: 10),
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
+              ),
             ),
-          ),
-
-          const SizedBox(height: 10),
-
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
